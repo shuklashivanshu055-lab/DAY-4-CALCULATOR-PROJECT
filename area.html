@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Area Calculator</h1>
+
+  <button onclick="squareArea()">Square</button>
+  <button onclick="circleArea()">Circle</button>
+  <button onclick="rectangleArea()">Rectangle</button>
+  <button onclick="triangleArea()">Triangle</button>
+
+  <h2 id="areaResult"></h2>
+  <br>
+  <a href="index.html" class="btn">⬅ Back to Home</a>
+
+  <script>
+    function squareArea() {
+      let s = parseFloat(prompt("Enter side of square:"));
+      if(isNaN(s) || s <= 0) {
+        alert("Enter a valid positive number!");
+        return;
+      }
+      document.getElementById('areaResult').innerText = "Square Area: " + (s * s);
+    }
+
+    function circleArea() {
+      let r = parseFloat(prompt("Enter radius of circle:"));
+      if(isNaN(r) || r <= 0) {
+        alert("Enter a valid positive number!");
+        return;
+      }
+      document.getElementById('areaResult').innerText = "Circle Area: " + (Math.PI * r * r).toFixed(2);
+    }
+
+    function rectangleArea() {
+      let l = parseFloat(prompt("Enter length of rectangle:"));
+      let w = parseFloat(prompt("Enter width of rectangle:"));
+      if(isNaN(l) || isNaN(w) || l <= 0 || w <= 0) {
+        alert("Enter valid positive numbers!");
+        return;
+      }
+      document.getElementById('areaResult').innerText = "Rectangle Area: " + (l * w);
+    }
+
+    function triangleArea() {
+      let b = parseFloat(prompt("Enter base of triangle:"));
+      let h = parseFloat(prompt("Enter height of triangle:"));
+      if(isNaN(b) || isNaN(h) || b <= 0 || h <= 0) {
+        alert("Enter valid positive numbers!");
+        return;
+      }
+      document.getElementById('areaResult').innerText = "Triangle Area: " + (0.5 * b * h);
+    }
+  </script>
+</body>
+</html>

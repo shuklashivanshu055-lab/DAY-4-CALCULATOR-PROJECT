@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arithmetic Operations</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Arithmetic Operations</h1>
+
+  <button onclick="calculate('+')">Addition</button>
+  <button onclick="calculate('-')">Subtraction</button>
+  <button onclick="calculate('*')">Multiplication</button>
+  <button onclick="calculate('/')">Division</button>
+
+  <h2 id="result"></h2>
+  <br>
+  <a href="index.html" class="btn">⬅ Back to Home</a>
+
+  <script>
+    function calculate(op) {
+      let n1 = parseFloat(prompt("Enter first number:"));
+      let n2 = parseFloat(prompt("Enter second number:"));
+
+      if(isNaN(n1) || isNaN(n2)) {
+        alert("Please enter valid numbers!");
+        return;
+      }
+
+      let res = 0;
+      if(op === '+') res = n1 + n2;
+      if(op === '-') res = n1 - n2;
+      if(op === '*') res = n1 * n2;
+      if(op === '/') {
+        if(n2 === 0) {
+          alert("Division by zero is not allowed!");
+          return;
+        }
+        res = n1 / n2;
+      }
+
+      document.getElementById('result').innerText = "Result: " + res;
+    }
+  </script>
+</body>
+</html>
